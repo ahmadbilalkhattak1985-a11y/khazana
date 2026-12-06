@@ -243,7 +243,7 @@ let S;try{S=JSON.parse($('#state').textContent)}catch(e){}
 if(!S||!Array.isArray(S.members))S={v:2,u:0,members:[],months:{}};
 S.months=S.months||{};
 function tidy(){delete S.pin;for(const k in S.months){const d=(S.months[k]||{}).d||{};for(const id in d)for(const day in d[id])if(d[id][day]===1)delete d[id][day]}}tidy();
-function fixStart(){const f=Object.keys(S.months).filter(k=>/^\d{4}-\d\d$/.test(k)).sort()[0];S.members.forEach(m=>{if(!/^\d{4}-\d\d-\d\d$/.test(m.start||''))m.start=(f&&f<=CUR?f:CUR)+'-01'})}
+function fixStart(){const f=Object.keys(S.months).filter(k=>/^\d{4}-\d\d$/.test(k)).sort()[0];S.members.forEach(m=>{if(!/^\d{4}-\d\d-\d\d$/.test(m.start||''))m.start=(f&&f<=CUR?f:CUR)+'-01';else m.start=m.start.slice(0,7)+'-01'})}
 fixStart();
 
 let UI=Object.assign({member:'',month:CUR,on:CUR},LS.get('myaed_ui2',{}));
@@ -515,7 +515,7 @@ const freshDR=m=>({mid:m.id,av:norm(avOf(m)),theme:thm(m)[0],color:m.color});
 function addMember(){
   modal(active().length?'Add family member':'Add a child','<label>Name<input id="nm" maxlength="24" placeholder="Name"></label><p class="err" id="perr"></p>',[{label:'Cancel'},{label:'Add',cls:'pri',fn:()=>{
     const v=$('#nm').value.trim().slice(0,24);if(!v)return err('Please type a name.');
-    const id='m'+Date.now().toString(36);S.members.push({id,name:v,color:COLORS[active().length%COLORS.length],start:dstr(CUR,TD)});UI.member=id;saveUI();commit(`${v} added`);}}]);
+    const id='m'+Date.now().toString(36);S.members.push({id,name:v,color:COLORS[active().length%COLORS.length],start:CUR+'-01'});UI.member=id;saveUI();commit(`${v} added`);}}]);
 }
 function delMember(id){
   const m=mem(id);if(!m)return;if(active().length<2){toast('Keep at least one family member.');return}
