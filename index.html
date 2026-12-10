@@ -481,7 +481,7 @@ function render(){
 <div class="fam" role="group" aria-label="Choose a family member">${active().map(x=>{const xc=calc(x,CUR),xt=dayVal(x,CUR,TD);return`<button class="mcard" data-act="sel" data-m="${x.id}" aria-pressed="${x.id===m.id}" style="background:${grad(x)};color:${thm(x)[4]}">${avatar(avOf(x),'full',roleOf(x))}<span><b>${esc(x.name)}</b><span class="mt">${fmt(xc.total)}</span><small>this month · today ${xt===null?'—':lbl(xt)}</small>${(r=>r?`<small class="ttl">${r.title}</small>`:'')(rankOf(x))}</span></button>`}).join('')}</div>
 <p class="hint tline">Titles are earned by each child's own score, based on what they are on track to earn this month: <b>Queen/King</b> ${fmt(35)}+, <b>Princess/Prince</b> ${fmt(25)}–34, <b>Knight</b> ${fmt(10)}–24, <b>Sleepy Peasant/Farmer</b> ${fmt(5)}–9, <b>Beggar</b> under ${fmt(5)}. Titles start after the first 5 days.</p>
 
-<section class="whero" style="--mc:${esc(m.color)};background:${grad(m)};color:${T[4]}"><div class="who"><span class="pfull">${avatar(avOf(m),'full',roleOf(m))}</span><div><small>${nm}'s wallet · lifetime</small><div class="money">${fmt(life)}</div><div class="bdr">${badgeRow(m)}</div>${(r=>r?`<small class="ttl">This month: <b>${r.title}</b> · on track for ${fmt(r.pace)}</small>`:'')(rankOf(m))}</div></div><button class="btn mini" data-act="studio">${ic('brush',16)} Edit avatar & theme</button></section>
+<section class="whero" style="--mc:${esc(m.color)};background:${grad(m)};color:${T[4]}"><div class="who"><span class="pfull">${avatar(avOf(m),'full',roleOf(m))}</span><div><small>${nm}'s wallet · lifetime</small><div class="money">${fmt(life)}</div><div class="bdr">${badgeRow(m)}</div>${(r=>r?`<small class="ttl">This month: <b>${r.title}</b> · on track for ${fmt(r.pace)}</small>`:'')(rankOf(m))}</div></div></section>
 <div class="kpis"><div class="kpi"><small>Today</small><b class="${tv<0?'neg':''}">${tv===null?'—':sgn(tv)}</b></div><div class="kpi"><small>This month</small><b>${fmt(cm.total)}</b></div><div class="kpi"><small>Last month · ${MN[pk(lk)[1]]}</small><b>${fmt(lm)}</b></div></div>
 
 <div class="calw" style="--mc:${esc(m.color)}"><section class="card"><div class="mnav"><button class="btn sq" data-act="mon" data-d="-1" aria-label="Previous month" ${k<=m.start.slice(0,7)?'disabled':''}>${ic('left')}</button><h3>${nm} · ${mLabel(k)}</h3><button class="btn sq" data-act="mon" data-d="1" aria-label="Next month" ${k>=CUR?'disabled':''}>${ic('right')}</button></div>
@@ -551,7 +551,7 @@ document.addEventListener('click',e=>{
     case 'sel':UI.member=d.m;saveUI();render();break;
     case 'mon':{let[y,m]=pk(UI.month);m+=+d.d;if(m<0){m=11;y--}if(m>11){m=0;y++}const k=key(y,m);if(k<=CUR&&k>=curMember().start.slice(0,7)){UI.month=k;saveUI();render()}break}
     case 'day':{const m=curMember(),dy=+d.d;if(dayVal(m,UI.month,dy)!==null)picker(m,UI.month,dy);break}
-    case 'studio':DR=freshDR(curMember());renderStudio();break;
+    
     case 'stclose':DR=null;renderStudio();break;
     case 'av':if(DR&&((AOPT[d.k]&&AOPT[d.k].some(x=>x[0]===d.v))||(AV[d.k]&&AV[d.k].includes(d.v)))){DR.av[d.k]=d.v;renderStudio()}break;
     case 'avcol':if(DR&&COLORS.includes(d.c)){DR.color=d.c;renderStudio()}break;
