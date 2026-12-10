@@ -589,6 +589,8 @@ document.addEventListener('change',e=>{
 });
 setInterval(()=>{const k=CUR,d=TD;setToday();if(k!==CUR){UI.month=CUR;UI.on=CUR;saveUI();render()}else if(d!==TD)render()},30000);
 
+const APPV='2026-12-10-ladder';
+try{fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let done=false;try{done=sessionStorage.getItem('khz-upd')===m[1];sessionStorage.setItem('khz-upd',m[1])}catch(e){}if(!done)location.reload()}}).catch(()=>{})}catch(e){}
 render();
 if(UI.sy){const y=UI.sy;UI.sy=0;saveUI();requestAnimationFrame(()=>scrollTo(0,y))}
 const useP=(window.claude&&typeof window.claude.use==='function')?Promise.resolve(window.claude.use('artifact')).catch(()=>null):Promise.resolve(null);
