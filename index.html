@@ -529,12 +529,6 @@ function render(){
 <aside class="card"><p class="lbl">${nm} · ${mLabel(k)}${k===CUR?' · so far':''}</p><div class="big">${fmt(c.total)}</div>
 <dl class="st"><div><dt>Plus days</dt><dd>${c.good}</dd></div><div><dt>Minus days</dt><dd>${c.bad}</dd></div><div><dt>Days counted</dt><dd>${c.cnt} / ${c.n}</dd></div><div><dt>Changed by a parent</dt><dd>${c.chg}</dd></div></dl>${c.sum<0?`<p class="hint" style="margin-top:10px">The days add up to ${sgn(c.sum)}, so the month shows ${fmt(0)}.</p>`:''}</aside></div>
 
-<div class="charts sec" style="--mc:${esc(m.color)}">
-<section class="card"><h3 class="h3s">Daily earnings · ${mLabel(k)}</h3>${vbars(c.days.map((v,i)=>({v:v||0,l:i+1,t:`${i+1} ${MN[mo]}: ${v===null?'not counted':sgn(v)}`})),'Daily earnings',5)}<p class="hint">Green bars are plus days, red bars are minus days.</p></section>
-<section class="card"><h3 class="h3s">Lifetime growth</h3><div class="line" role="img" aria-label="Lifetime earnings grew to ${fmt(life)}"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,40 ${xy.join(' ')} 100,40" fill="var(--mc)" fill-opacity=".16"/><polyline points="${xy.join(' ')}" fill="none" stroke="var(--mc)" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg></div><div class="lx"><span>Start</span><b>${fmt(life)}</b><span>${mLabel(CUR)}</span></div></section>
-<section class="card"><h3 class="h3s">Monthly earnings</h3>${vbars(ms.slice(-12).map(x=>{const t=calc(m,x).total;return{v:t,l:MN[pk(x)[1]].slice(0,3),t:`${mLabel(x)}: ${fmt(t)}`}}),'Total per month',1)}</section>
-<section class="card"><h3 class="h3s">Yearly earnings</h3>${Object.keys(yrs).sort().reverse().map(yy=>`<div class="hr"><span>${yy}</span><span class="trk"><i style="width:${(yrs[yy]/ymax*100).toFixed(1)}%"></i></span><b>${fmt(yrs[yy])}</b></div>`).join('')}</section></div>
-
 <div class="wcol">
 <section class="card"><h3 class="h3s">Daily history · ${mLabel(k)}</h3>${rows.length?`<div class="tscroll"><table><thead><tr><th>Date</th><th>Day</th><th class="n">${cc()}</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`:'<p class="hint" style="margin-top:8px">No days counted in this month.</p>'}</section>
 <section class="card"><h3 class="h3s">Monthly history</h3><div class="tscroll"><table><thead><tr><th>Month</th><th class="n">Plus days</th><th class="n">Minus days</th><th class="n">Total</th></tr></thead><tbody>${[...fin].reverse().map(x=>`<tr><td>${mLabel(x.k)}${x.k===CUR?' <span class="chip u">So far</span>':''}</td><td class="n">${x.c.good}</td><td class="n">${x.c.bad}</td><td class="n"><b>${fmt(x.c.total)}</b></td></tr>`).join('')}</tbody></table></div></section></div>
@@ -619,7 +613,7 @@ document.addEventListener('change',e=>{
 });
 setInterval(()=>{const k=CUR,d=TD;setToday();if(k!==CUR){UI.month=CUR;UI.on=CUR;saveUI();render()}else if(d!==TD)render()},30000);
 
-const APPV='2026-12-10-looks';
+const APPV='2026-12-10-nographs';
 try{fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const APPV='([^']+)'/);if(m&&m[1]!==APPV){let done=false;try{done=sessionStorage.getItem('khz-upd')===m[1];sessionStorage.setItem('khz-upd',m[1])}catch(e){}if(!done)location.reload()}}).catch(()=>{})}catch(e){}
 render();
 if(UI.sy){const y=UI.sy;UI.sy=0;saveUI();requestAnimationFrame(()=>scrollTo(0,y))}
